@@ -233,18 +233,20 @@ export function App() {
             <figure className="about-portrait">
               <img src="./assets/shaina-portrait.png" alt="Shaina Gonzales" width="1242" height="2208" loading="lazy" />
             </figure>
-            <h2>A product designer who connects people, systems, and technology.</h2>
-          </div>
-          <div className="about-copy">
-            <p className="about-intro">I’m Shaina Gonzales, a product designer and UX/UI leader with 7+ years of experience shaping enterprise platforms, data-rich tools, workflow automation, AI-assisted products, and scalable design systems.</p>
-            <p>My career began in visual communication and grew through UX/UI design into front-end and full-stack software work. That range helps me move from discovery and product strategy to workflow architecture, interface craft, design systems, and implementation partnership—without losing sight of the people doing the work.</p>
-            <p>I’m at my best when the problem is ambiguous, the system is complex, and several disciplines need a shared direction. I make constraints visible, facilitate decisions, translate technical realities into understandable experiences, and stay involved through delivery so the intended experience survives implementation.</p>
-            <p>I bring the perspective of a designer who understands code, APIs, data, accessibility, and enterprise constraints. I don’t treat design as a handoff; I use it to align teams, reduce risk, and build durable foundations.</p>
-            <p className="about-meta">Based in Michigan · English + Spanish · Open to senior, lead, and staff-level product design opportunities</p>
-            <div className="resume-downloads" aria-label="Download design resume">
-              <a className="text-link" href={designResumeHref} download="Shaina_Gonzales_Design_Resume.pdf">Download Design Resume</a>
+            <div className="about-intro-text">
+              <h2>I design clear experiences for complex systems.</h2>
+              <p className="about-intro">I’m Shaina Gonzales, a product designer and UX/UI leader with 7+ years of experience shaping enterprise platforms, data-rich tools, workflow automation, AI-assisted products, and scalable design systems.</p>
             </div>
-            <a className="text-link about-secondary-link" href="https://www.shainagonzalesdesigns.com/">Optional: explore my engineering portfolio</a>
+            <div className="about-copy">
+              <p>My career began in visual communication and grew through UX/UI design into front-end and full-stack software work. That range helps me move from discovery and product strategy to workflow architecture, interface craft, design systems, and implementation partnership—without losing sight of the people doing the work.</p>
+              <p>I’m at my best when the problem is ambiguous, the system is complex, and several disciplines need a shared direction. I make constraints visible, facilitate decisions, translate technical realities into understandable experiences, and stay involved through delivery so the intended experience survives implementation.</p>
+              <p>I bring the perspective of a designer who understands code, APIs, data, accessibility, and enterprise constraints. I don’t treat design as a handoff; I use it to align teams, reduce risk, and build durable foundations.</p>
+              <p className="about-meta">Based in Michigan · English + Spanish · Open to senior, lead, and staff-level product design opportunities</p>
+              <div className="resume-downloads" aria-label="Download design resume">
+                <a className="text-link" href={designResumeHref} download="Shaina_Gonzales_Design_Resume.pdf">Download Design Resume</a>
+              </div>
+              <a className="text-link about-secondary-link" href="https://www.shainagonzalesdesigns.com/">Optional: explore my engineering portfolio</a>
+            </div>
           </div>
           <div className="about-strengths" aria-label="What I bring to a product team">
             <article><span>01</span><h3>Product direction</h3><p>Frame opportunities, define outcomes, and turn research and constraints into a path teams can act on.</p></article>
