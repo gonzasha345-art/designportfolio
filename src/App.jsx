@@ -8,7 +8,7 @@ import DesignStory from "./DesignStory";
 import ProjectFacts from "./ProjectFacts";
 import { PortfolioHome, FlagshipCase, flagshipProjects, caseProjects } from "./PortfolioEditorial";
 
-const designResumeHref = `${import.meta.env.BASE_URL}Shaina_Elizabeth_Gonzales_Design_Resume.pdf?v=645602180a`;
+const designResumeHref = `${import.meta.env.BASE_URL}Shaina_Gonzales_Design_Resume.pdf?v=e043f84f07`;
 
 const base = import.meta.env.BASE_URL;
 const pageHref = (page) => `${base}${page === "home" ? "index" : page}.html`;
@@ -236,7 +236,7 @@ export function App() {
             <p>I bring the perspective of a designer who understands code, APIs, data, accessibility, and enterprise constraints. I don’t treat design as a handoff; I use it to align teams, reduce risk, and build durable foundations.</p>
             <p className="about-meta">Based in Michigan · English + Spanish · Open to senior, lead, and staff-level product design opportunities</p>
             <div className="resume-downloads" aria-label="Download design resume">
-              <a className="text-link" href={designResumeHref} download="Shaina_Elizabeth_Gonzales_Design_Resume.pdf">Download Design Resume</a>
+              <a className="text-link" href={designResumeHref} download="Shaina_Gonzales_Design_Resume.pdf">Download Design Resume</a>
             </div>
             <a className="text-link about-secondary-link" href="https://www.shainagonzalesdesigns.com/">Optional: explore my engineering portfolio</a>
           </div>
