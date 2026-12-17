@@ -867,3 +867,12 @@ body{background:#f4edf0;color:var(--ink)}
 }
 /* Dragging sets left/top; a fixed footprint prevents label or inset stretching. */
 .floating-menu-button {width:114px;min-width:114px;height:52px;padding:0 14px;}
+
+/* Live personal work, distinct from the enterprise case studies. */
+.personal-projects {padding:72px var(--page-gutter);background:#f0e9f5;}
+.personal-project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:32px 0 24px;}
+.personal-project-grid article {padding:28px;background:var(--paper);border:1px solid var(--line-light);border-radius:14px;}
+.personal-project-grid h3 {margin:0 0 20px;font-size:24px;line-height:1.25;}
+.personal-project-grid .actions {display:flex;flex-wrap:wrap;gap:12px 28px;margin:0;}
+.personal-project-grid .story-link {font-size:14px;min-height:44px;}
+@media(max-width:760px){.personal-projects{padding:48px 20px;}.personal-project-grid{grid-template-columns:1fr;}.personal-project-grid article{padding:24px;}}
