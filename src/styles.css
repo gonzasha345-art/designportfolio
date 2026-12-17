@@ -876,3 +876,26 @@ body{background:#f4edf0;color:var(--ink)}
 .personal-project-grid .actions {display:flex;flex-wrap:wrap;gap:12px 28px;margin:0;}
 .personal-project-grid .story-link {font-size:14px;min-height:44px;}
 @media(max-width:760px){.personal-projects{padding:48px 20px;}.personal-project-grid{grid-template-columns:1fr;}.personal-project-grid article{padding:24px;}}
+
+/* ISE: infrastructure hierarchy and compact process evidence. */
+.ise-research,.ise-layer-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0;}
+.ise-research article{border-top:1px solid var(--line-light);padding-top:22px;}
+.ise-research h3,.ise-layer-map h3{font-size:23px;line-height:1.25;margin:0 0 14px;}
+.ise-research p,.ise-layer-map p{font-size:16px;line-height:1.65;}
+.ise-layer-map{list-style:none;padding:0;gap:0;border:1px solid var(--line-light);border-radius:14px;overflow:hidden;background:#f0e9f5;}
+.ise-layer-map li{padding:28px;min-width:0;}
+.ise-layer-map li+li{border-left:1px solid var(--line-light);}
+.ise-layer-map li>span{display:block;color:#79416f;font-size:13px;margin-bottom:24px;}
+.ise-layer-map strong{display:block;font-size:14px;line-height:1.5;}
+@media(max-width:760px){.ise-research,.ise-layer-map{grid-template-columns:1fr;}.ise-layer-map li+li{border-left:0;border-top:1px solid var(--line-light);}.ise-layer-map li{padding:24px;}}
+
+.ise-before-after{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0;}.ise-before-after article{padding:28px;border:1px solid var(--line-light);border-radius:14px;}.ise-before-after article+article{background:#f0e9f5;}.ise-before-after h3{font-size:25px;line-height:1.25;}@media(max-width:760px){.ise-before-after{grid-template-columns:1fr;}}
+
+
+/* ISE introduction: distinct primary action with comfortable title spacing. */
+.ise-intro-actions{margin-top:28px;gap:16px 28px;align-items:center;}
+.ise-intro-actions .button.primary{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:50px;padding:14px 22px;background:#79416f;border:1px solid #79416f;color:#fff;border-radius:7px;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;}
+.ise-intro-actions .button.primary:hover{background:#65345d;border-color:#65345d;}
+.ise-intro-actions .story-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:10px 0;font-size:14px;line-height:1.4;color:#79416f;}
+.ise-intro-actions .button:focus-visible,.ise-intro-actions .story-link:focus-visible{outline:3px solid #79416f;outline-offset:4px;}
+@media(max-width:600px){.ise-intro-actions{align-items:flex-start;gap:8px;margin-top:24px;flex-direction:column;}.ise-intro-actions .button.primary{width:100%;max-width:340px;justify-content:space-between;}}

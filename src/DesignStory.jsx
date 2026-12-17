@@ -1,3 +1,4 @@
+import IseStory from './IseStory';
 import CaseStudyNav from './CaseStudyNav';
 import BsaOutcome from './BsaOutcome';
 import BsaIteration from './BsaIteration';
@@ -52,6 +53,7 @@ const process = [
   ['Reflect', 'Join designers, developers, stakeholders, and project managers in retrospectives after completion.'],
 ];
 export default function DesignStory({ project }) {
+  if (project === 'ise') return <IseStory />;
   const story = stories[project];
   return <section className="design-story" aria-labelledby="design-story-title">
     <CaseStudyNav sections={[
