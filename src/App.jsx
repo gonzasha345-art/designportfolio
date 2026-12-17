@@ -1,3 +1,5 @@
+import MainNavigation from './MainNavigation';
+import BsaIntro from './BsaIntro';
 import { bsaPrototypeHref } from './projectLinks';
 import { useEffect, useRef, useState } from "react";
 import "./styles.css";
@@ -42,22 +44,6 @@ const novaStages = [
 ];
 
 export function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef(null);
-  const closeMenu = () => setMenuOpen(false);
-  const handleEscape = event => {
-    if (event.key === 'Escape' && menuOpen) {
-      closeMenu();
-      menuButton.current?.focus();
-    }
-  };
-
-  useEffect(() => {
-    const close = () => setMenuOpen(false);
-    window.addEventListener("resize", close);
-    return () => window.removeEventListener("resize", close);
-  }, []);
-
   const page = window.location.pathname.split('/').pop()?.replace('.html', '') || 'index';
   const isHome = page === 'index';
   useEffect(() => {
@@ -80,22 +66,7 @@ export function App() {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#top">Skip to content</a>
-      <header className="site-header" onKeyDown={handleEscape}>
-        <a className="brand" href={pageHref("home")} aria-label="Shaina Gonzales, Product Designer, home">
-          <span>SHAINA GONZALES</span>
-          <small>PRODUCT DESIGNER</small>
-        </a>
-        <button ref={menuButton} className="menu-button" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? "Close" : "Menu"}
-        </button>
-        <nav id="main-nav" className={menuOpen ? "nav open" : "nav"} aria-label="Primary navigation" onClick={closeMenu}>
-          <a href={`${pageHref("home")}#prototypes`}>Work</a>
-          <a href={pageHref("about")} aria-current={page === "about" ? "page" : undefined}>About</a>
-          <a href={designResumeHref}>Resume</a>
-          <a href="https://www.shainagonzalesdesigns.com/index.html">Software Portfolio <span aria-hidden="true">↗</span></a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+      <MainNavigation page={page} home={pageHref("home")} resume={designResumeHref} />
       <nav className="discipline-switch" aria-label="Portfolio discipline">
         <a href={pageHref("home")} aria-current="page"><span className="discipline-dot" aria-hidden="true" />Product Design <small>YOU’RE HERE</small></a>
         <span className="discipline-arrow" aria-hidden="true">↔</span>
@@ -103,9 +74,10 @@ export function App() {
       </nav>
 
       <main id="top" tabIndex={-1}>
-        {!isHome && <div className={page === "about" ? "page-intro about-page-intro" : "page-intro"}><a href={`${pageHref('home')}#prototypes`}>← Back to selected work</a>{page !== "about" && <p className="eyebrow">PRODUCT DESIGN CASE STUDY</p>}<h1>{page === 'about' ? <>About <span className="about-name">Shaina</span></> : pageTitles[page] || 'Page not found'}</h1>{!pageTitles[page] && <p><a href={pageHref('home')}>Return home</a></p>}</div>}
+        {page === 'project-bsa' && <BsaIntro />}
+        {!isHome && page !== 'project-bsa' && <div className={page === "about" ? "page-intro about-page-intro" : "page-intro"}><a href={`${pageHref('home')}#prototypes`}>← Back to selected work</a>{page !== "about" && <p className="eyebrow">PRODUCT DESIGN CASE STUDY</p>}<h1>{page === 'about' ? <>About <span className="about-name">Shaina</span></> : pageTitles[page] || 'Page not found'}</h1>{!pageTitles[page] && <p><a href={pageHref('home')}>Return home</a></p>}</div>}
         {isHome && <PortfolioHome />}
-        {['project-bsa','project-ise','project-electron'].includes(page) ? <><div className="senior-facts"><ProjectFacts project={page.replace('project-','')} /></div><DesignStory project={page.replace('project-','')} />{page === 'project-bsa' && <PrototypeWork mode="case" />}</> : flagship && <FlagshipCase project={flagship} />}
+        {['project-bsa','project-ise','project-electron'].includes(page) ? <>{page !== 'project-bsa' && <div className="senior-facts"><ProjectFacts project={page.replace('project-','')} /></div>}<DesignStory project={page.replace('project-','')} />{page === 'project-bsa' && <PrototypeWork mode="case" />}</> : flagship && <FlagshipCase project={flagship} />}
         {legacyPage.startsWith('project-') && page !== 'project-bsa' && <p className="remake-notice project-remake-notice"><strong>Independent portfolio remake.</strong> The visible designs and prototypes are recreated explorations, not actual GM applications or production screenshots. Case study background describes my past project experience; the remake demonstrates my design approach.</p>}
         {legacyPage === 'project-gamification' && <section className="featured learning-case"><div className="section-topline"><span>LEARNING UX / GAMIFICATION</span><span>06 / 06</span></div><div className="practice-heading"><h2>Make learning feel like progress.</h2><p>A portfolio remake exploring how learning resources, employee participation, and visible progress can come together in one experience.</p></div><div className="case-grid"><article><h3>Project context</h3><p>The original project focused on modernizing employee engagement and internal learning through a centralized platform.</p></article><article><h3>My original role</h3><p>Lead UX/UI designer and full-stack contributor, shaping user flows, wireframes, Figma designs, and frontend implementation.</p></article><article><h3>Design exploration</h3><p>Connect learning content, profiles, events, and leaderboards with a clear hierarchy that makes participation easy to understand.</p></article><article><h3>The remake</h3><p>Explore the independent Figma prototype to see the recreated experience. It does not connect to GM systems or employee data.</p></article></div><a className="learning-visual" href="https://grain-fluid-14768550.figma.site/"><img src="https://www.shainagonzalesdesigns.com/gamification-dashboard-concept.png" alt="Independent Gamification and Learning portfolio concept" /></a><div className="actions"><a className="button primary" href="https://grain-fluid-14768550.figma.site/">Try the Figma prototype</a><a className="button secondary" href="https://www.shainagonzalesdesigns.com/project-gamification.html">Read the engineering case study</a></div></section>}
 
