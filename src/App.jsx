@@ -1,3 +1,5 @@
+import CaseStudyNav from './CaseStudyNav';
+import PersonalProjects from './PersonalProjects';
 import MainNavigation from './MainNavigation';
 import BsaIntro from './BsaIntro';
 import { bsaPrototypeHref } from './projectLinks';
@@ -67,15 +69,14 @@ export function App() {
     <div className="site-shell">
       <a className="skip-link" href="#top">Skip to content</a>
       <MainNavigation page={page} home={pageHref("home")} resume={designResumeHref} />
-      <nav className="discipline-switch" aria-label="Portfolio discipline">
-        <a href={pageHref("home")} aria-current="page"><span className="discipline-dot" aria-hidden="true" />Product Design <small>YOU’RE HERE</small></a>
-        <span className="discipline-arrow" aria-hidden="true">↔</span>
-        <a href="https://www.shainagonzalesdesigns.com/index.html">Software Engineering <span aria-hidden="true">↗</span></a>
-      </nav>
+
 
       <main id="top" tabIndex={-1}>
         {page === 'project-bsa' && <BsaIntro />}
         {!isHome && page !== 'project-bsa' && <div className={page === "about" ? "page-intro about-page-intro" : "page-intro"}><a href={`${pageHref('home')}#prototypes`}>← Back to selected work</a>{page !== "about" && <p className="eyebrow">PRODUCT DESIGN CASE STUDY</p>}<h1>{page === 'about' ? <>About <span className="about-name">Shaina</span></> : pageTitles[page] || 'Page not found'}</h1>{page === 'project-ise' && <div className="actions ise-intro-actions"><a className="button primary" href="https://www.figma.com/make/Jo6o4zhUv1Y7vPxtPbuwIl/iseexampleprototype?t=HNOiXZn6KcWP4UDI-20&fullscreen=1">Explore Figma remake <span aria-hidden="true">↗</span></a><a className="story-link" href="#context">Read the design story <span aria-hidden="true">↓</span></a></div>}{!pageTitles[page] && <p><a href={pageHref('home')}>Return home</a></p>}</div>}
+        {page === 'about' && <CaseStudyNav className="about-section-nav" label="About page sections" showBack={false} sections={[
+          ['practice','How I lead'],['about','Biography'],['personal-projects','Personal projects'],['experience','Experience'],['freelance','Freelance'],['education','Education'],['contact','Contact']
+        ]} />}
         {isHome && <PortfolioHome />}
         {['project-bsa','project-ise','project-electron'].includes(page) ? <>{page !== 'project-bsa' && <div className="senior-facts"><ProjectFacts project={page.replace('project-','')} /></div>}<DesignStory project={page.replace('project-','')} />{page === 'project-bsa' && <PrototypeWork mode="case" />}</> : flagship && <FlagshipCase project={flagship} />}
         {legacyPage.startsWith('project-') && page !== 'project-bsa' && <p className="remake-notice project-remake-notice"><strong>Independent portfolio remake.</strong> The visible designs and prototypes are recreated explorations, not actual GM applications or production screenshots. Case study background describes my past project experience; the remake demonstrates my design approach.</p>}
@@ -228,7 +229,12 @@ export function App() {
         {page === "about" && (
 <section className="about" id="about">
           <p className="eyebrow">ABOUT</p>
-          <div><h2>A product designer who connects people, systems, and technology.</h2></div>
+          <div className="about-introduction">
+            <figure className="about-portrait">
+              <img src="./assets/shaina-portrait.png" alt="Shaina Gonzales" width="1242" height="2208" loading="lazy" />
+            </figure>
+            <h2>A product designer who connects people, systems, and technology.</h2>
+          </div>
           <div className="about-copy">
             <p className="about-intro">I’m Shaina Gonzales, a product designer and UX/UI leader with 7+ years of experience shaping enterprise platforms, data-rich tools, workflow automation, AI-assisted products, and scalable design systems.</p>
             <p>My career began in visual communication and grew through UX/UI design into front-end and full-stack software work. That range helps me move from discovery and product strategy to workflow architecture, interface craft, design systems, and implementation partnership—without losing sight of the people doing the work.</p>
@@ -249,6 +255,8 @@ export function App() {
         </section>
 )}
 
+        {page === "about" && <PersonalProjects />}
+
         {page === "about" && (
 <section className="experience" id="experience">
           <p className="eyebrow">EXPERIENCE</p>
@@ -258,8 +266,8 @@ export function App() {
             <article><span>January 2020 – January 2023</span><div><h3>Trinetica</h3><strong>UX/UI Design Intern → UX/UI Designer & Software Contributor</strong><p>Designed user-centered interfaces for enterprise web and SaaS applications, progressing from user flows and wireframes to interactive prototypes and high-fidelity Figma designs. Connected interface craft with software contributions and implementation collaboration.</p></div></article>
             <article><span>March 2021 – January 2023</span><div><h3>All American Petting Zoo</h3><strong>Web Developer / UI-UX Designer</strong><p>Designed and developed a website tailored to the business, bringing together wireframes, branding, customer journeys, and custom client-facing tools.</p></div></article>
           </div>
-          <div className="education-foundations"><p className="eyebrow">SELECTED FREELANCE ENGAGEMENTS · 2017–2023</p><p className="experience-period-note">Client work completed during college and before General Motors; several engagements overlapped.</p><div className="experience-list"><article><span>Nonprofit · Digital design</span><div><h3>Growing Minds</h3><strong>Marketing &amp; Digital Design</strong><p>Led digital design for a nonprofit tutoring organization serving families through academic and practical-life learning programs. Designed and built the website, developed brand and campaign materials, and created billboards, event graphics, photography, and coordinated marketing assets.</p></div></article><article><span>Membership · Commerce</span><div><h3>Pin Seekers Golf Club</h3><strong>UX/UI &amp; Product Development</strong><p>Designed and built an end-to-end membership and commerce experience, including brand identity and the production website. Shaped registration, payments, course and event enrollment, rosters, schedules, and database-backed administration into connected user workflows.</p></div></article><article><span>Financial services · Systems</span><div><h3>Lincoln Financial Group</h3><strong>Full-Stack Development</strong><p>Contributed to full-stack work spanning complex databases, API integrations, data pipelines, and operational workflows. Built experience connecting application behavior across data and service layers, bringing an understanding of production constraints to my product design practice.</p></div></article></div></div>
-          <div className="education-foundations"><p className="eyebrow">EDUCATION &amp; FOUNDATIONS</p><div className="experience-list"><article><span>2016 – 2022</span><div><h3>Purdue University</h3><strong>Graphic Design &amp; Computer Science</strong><p>Built a foundation spanning visual communication, UX thinking, software development, and technical problem solving—the combination that informs my design and engineering practice today.</p></div></article></div></div>
+          <div className="education-foundations" id="freelance"><p className="eyebrow">SELECTED FREELANCE ENGAGEMENTS · 2017–2023</p><p className="experience-period-note">Client work completed during college and before General Motors; several engagements overlapped.</p><div className="experience-list"><article><span>Nonprofit · Digital design</span><div><h3>Growing Minds</h3><strong>Marketing &amp; Digital Design</strong><p>Led digital design for a nonprofit tutoring organization serving families through academic and practical-life learning programs. Designed and built the website, developed brand and campaign materials, and created billboards, event graphics, photography, and coordinated marketing assets.</p></div></article><article><span>Membership · Commerce</span><div><h3>Pin Seekers Golf Club</h3><strong>UX/UI &amp; Product Development</strong><p>Designed and built an end-to-end membership and commerce experience, including brand identity and the production website. Shaped registration, payments, course and event enrollment, rosters, schedules, and database-backed administration into connected user workflows.</p></div></article><article><span>Financial services · Systems</span><div><h3>Lincoln Financial Group</h3><strong>Full-Stack Development</strong><p>Contributed to full-stack work spanning complex databases, API integrations, data pipelines, and operational workflows. Built experience connecting application behavior across data and service layers, bringing an understanding of production constraints to my product design practice.</p></div></article></div></div>
+          <div className="education-foundations" id="education"><p className="eyebrow">EDUCATION &amp; FOUNDATIONS</p><div className="experience-list"><article><span>2016 – 2022</span><div><h3>Purdue University</h3><strong>Graphic Design &amp; Computer Science</strong><p>Built a foundation spanning visual communication, UX thinking, software development, and technical problem solving—the combination that informs my design and engineering practice today.</p></div></article></div></div>
         </section>
 )}
 
