@@ -899,3 +899,39 @@ body{background:#f4edf0;color:var(--ink)}
 .ise-intro-actions .story-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:10px 0;font-size:14px;line-height:1.4;color:#79416f;}
 .ise-intro-actions .button:focus-visible,.ise-intro-actions .story-link:focus-visible{outline:3px solid #79416f;outline-offset:4px;}
 @media(max-width:600px){.ise-intro-actions{align-items:flex-start;gap:8px;margin-top:24px;flex-direction:column;}.ise-intro-actions .button.primary{width:100%;max-width:340px;justify-content:space-between;}}
+
+/* Cohesive feedback: filled controls, underlined text, framed previews. */
+:root {--interaction-coral:#ef8580;--interaction-ink:#382335;}
+.site-shell :is(a,button,summary){text-underline-offset:5px;}
+.site-shell :is(.button,.header-cta,.floating-menu-button,.menu-button){transition:background-color .18s ease,color .18s ease,border-color .18s ease;}
+@media(hover:hover){
+ .site-shell a:hover{ text-decoration-color:var(--interaction-coral);text-decoration-thickness:2px; }
+ .site-shell :is(.story-link,.text-link,.bsa-story-link,.bsa-back,.case-nav-back,.contact-link):hover{border-bottom-color:var(--interaction-coral);text-decoration:none;}
+ .site-shell :is(.nav,.contact-socials,.footer-bottom,.site-footer nav,.floating-menu-panel) a:hover{background:transparent;text-decoration:underline;text-decoration-color:var(--interaction-coral);text-decoration-thickness:2px;}
+ .site-shell .section-nav-links a:hover{border-bottom-color:var(--interaction-coral);text-decoration:underline;text-decoration-color:var(--interaction-coral);text-decoration-thickness:2px;}
+ .site-shell a.button.primary:hover,.site-shell a.button.secondary:hover,.site-shell :is(button,.header-cta):not(:disabled):hover{background:var(--interaction-coral);border-color:var(--interaction-coral);color:var(--interaction-ink);text-decoration:none;transform:none;}
+ .site-shell .additional-work>a:hover{background:transparent;padding-inline:0;text-decoration:none;border-top-color:var(--interaction-coral);}
+ .site-shell .additional-work>a:hover h3{ text-decoration:underline;text-decoration-color:var(--interaction-coral);text-decoration-thickness:2px; }
+ .site-shell :is(.flagship-visual,.product-image-link,.learning-visual,.bsa-intro-visual>a,.hero-project>a):hover{outline:2px solid var(--interaction-coral);outline-offset:3px;text-decoration:none;transform:none;box-shadow:none;}
+ .site-shell .flagship-visual:hover img{transform:none;}
+ .site-shell summary:hover{text-decoration:underline;text-decoration-color:var(--interaction-coral);text-decoration-thickness:2px;}
+ .site-shell .brand:hover{text-decoration:none;color:var(--interaction-ink);}
+ .site-shell .menu-reset:hover{background:transparent;border-color:transparent;text-decoration:underline;text-decoration-color:var(--interaction-coral);}
+}
+:root .site-shell :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid var(--interaction-ink);outline-offset:4px;box-shadow:none;}
+.site-shell a.button.primary:focus-visible,.site-shell a.button.secondary:focus-visible,.site-shell .floating-menu-button:focus-visible{background:var(--interaction-coral);color:var(--interaction-ink);border-color:var(--interaction-coral);}
+@media(prefers-reduced-motion:reduce){.site-shell :is(a,button,summary){transition:none;}}
+@media(forced-colors:active){:root .site-shell :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid Highlight;}}
+
+/* Give the hero image link a real frame so feedback surrounds the preview. */
+.hero-project>a{display:block;border-radius:var(--radius,7px);position:relative;}
+.hero-project>a::after{content:"";position:absolute;inset:0;border:3px solid transparent;border-radius:inherit;pointer-events:none;transition:border-color .18s ease;}
+@media(hover:hover){.site-shell .hero-project>a:hover{outline:none;}.hero-project>a:hover::after{border-color:#ef8580;}}
+.hero-project>a:focus-visible::after{border-color:#ef8580;}
+@media(prefers-reduced-motion:reduce){.hero-project>a::after{transition:none;}}
+
+/* Invert the coral homepage CTA for a clear hover and keyboard state. */
+@media(hover:hover){
+ .site-shell .editorial-hero a.button.primary:hover{background:#382335;color:#ef8580;border-color:#382335;}
+}
+.site-shell .editorial-hero a.button.primary:focus-visible{background:#382335;color:#ef8580;border-color:#382335;}
