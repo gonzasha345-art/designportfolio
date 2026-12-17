@@ -62,3 +62,33 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Canonical design portfolio domain: https://shainagdesigns.com/. Keep engineering portfolio links on shainagonzalesdesigns.com. Use relative built asset and navigation paths to support both custom-domain and repository previews.
 
 - BSA independent Figma remake is available: https://www.figma.com/make/bP3yRnDpcBmg8Btom9YLF2/BSAremake?t=976D9hJX7mWyDDdr-20&fullscreen=1. Promote it as the primary BSA prototype; keep the local calendar labeled a separate sample demo. Supersedes the earlier in-progress status.
+
+- Warm-redesign local review: user approved the simplified homepage cards (one design challenge, role, and contribution; reduced metadata). Continue refinements one step at a time in the separate warm preview until adoption is requested.
+
+- BSA original experience: user confirmed it was SharePoint-based, resembled an Excel file, and lacked visual cohesion. The project involved a full redesign and rebrand; Shaina participated from beginning to end and worked on accessibility. Do not infer specific usability findings, accessibility standards achieved, tests, or feedback-driven changes from this account.
+
+- BSA accessibility: user confirmed color contrast, keyboard navigation, screen-reader support, and form labels were in scope. Describe these areas without inventing test methods, measured results, or WCAG conformance.
+
+- BSA calendar decisions confirmed by user: month/week/day views; ownership and own-event filtering; admin-specific views; calendar Create event action opens submission form; admin colors via picker/eyedropper or hex; bulk adding/deleting; overlapping events; month-view count for crowded dates. No exact overflow threshold, feedback/test results, or automatic color-contrast validation provided.
+
+- BSA request/approval facts: enterprise-wide including executive broadcasts; form captured live/virtual/prerecorded format, location, coverage, selected admin, broadcast-link responsibility, recording/captions/subtitles needs, and people involved. Requests routed to a selected admin and reviewed in admin site; approval populated the calendar. Only admins could edit requests and approve/decline; admins had user/admin sites, regular users only user site. User site personalized events/videos; emails covered scheduled/changed/started milestones. Exact routing/acceptance stages and decline follow-up were not established.
+
+- BSA submission refinement: users had varied technical backgrounds; form guidance had to be precise. Submission emails to requesters were intended within seconds, admins needed submissions and emails promptly, and visual pending-approval states communicated the waiting period. No measured latency, exact review deadline, specific feedback session, or before/after revision evidence was supplied.
+
+- BSA feedback/delivery: feedback requested a proper end-to-end flow, complete cohesive design, and a separate admin portal that did not exist previously. User corrected v1 timeline to approximately FIVE months to production/use (not seven); v2 approximately TWO months. Do not assign particular features to a release or claim measured delivery improvements without more detail.
+
+- BSA launch outcome: user recalls strongly positive feedback, easier navigation and form completion, improved email communication, and greater efficiency/traffic. Traffic, button interactions, and submission counts were recorded. No exact values, baseline, period, direct quotes, or causal measurement supplied; present as qualitative reported feedback and analytics scope only.
+
+- Case-study section navigation should follow readers while scrolling; use a compact sticky bar with horizontally scrollable links on mobile and anchor offsets so headings remain visible.
+
+- Mobile case-study navigation: replace the awkward horizontal link strip with a sticky labeled “On this page” selector that follows the current section. Keep sticky links on desktop.
+
+- Include a persistent Selected work return link in the sticky case-study section bar on desktop and mobile.
+
+- Mobile sticky nav layout: Selected work occupies its own top row; the labeled section selector sits below. Avoid squeezing the back link alongside the selector.
+
+- Navigation preference: desktop main header should hide while scrolling down and return on upward scroll. On mobile, use a draggable floating Menu launcher with a dismissible main-links panel; close after navigation/inactivity and preserve keyboard focus. Keep the case-study return link and section picker sticky.
+
+- Make the floating main-menu launcher draggable on desktop as well as mobile.
+
+- Desktop floating launcher is a draggable Contact menu with LinkedIn and email, rather than duplicate main navigation. Mobile keeps the floating main Menu.
