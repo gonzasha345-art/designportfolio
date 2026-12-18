@@ -1002,3 +1002,29 @@ body{background:#f4edf0;color:var(--ink)}
 }
 @keyframes simba-ear-twitch{0%,100%{transform:rotate(0);}25%{transform:rotate(-14deg);}50%{transform:rotate(9deg);}75%{transform:rotate(-5deg);}}
 @media(prefers-reduced-motion:reduce){.simba-button,.simba-button svg,.simba-tail{transition:none;}.simba-button:hover .simba-tail{transform:none;}.about-portrait .simba-button:hover .simba-tail,.about-portrait .simba-button:focus-visible .simba-tail,.about-portrait .simba-button[aria-expanded="true"] .simba-tail{animation:none;}}
+
+.simba-contact-scene{position:relative;width:80px;max-width:100%;height:92px;margin:8px 0 -52px auto;pointer-events:none;}
+.simba-contact-scene::before{content:"";position:absolute;right:14px;bottom:7px;width:50px;height:7px;border-radius:50%;background:#56324f38;}
+.simba-contact-button{position:absolute;right:0;bottom:0;width:100%;height:80px;padding:0;border:0;background:transparent;overflow:visible;cursor:pointer;pointer-events:auto;}
+.simba-contact-sprite{position:absolute;right:0;bottom:0;width:100%;height:auto;overflow:visible;}
+.simba-contact-scene .simba-message{right:60px;bottom:72px;max-width:min(210px,calc(100vw - 32px));z-index:2;}
+.simba-contact-button:focus-visible + .simba-message[hidden]{display:block;}
+@media(hover:hover){
+ .site-shell .simba-contact-button:not(:disabled):hover{background:transparent;border-color:transparent;}
+ .simba-contact-button:hover + .simba-message[hidden]{display:block;}
+}
+.simba-contact-cat{transform-box:fill-box;transform-origin:center bottom;}
+.simba-contact-tail{transform-box:fill-box;transform-origin:left bottom;}
+.simba-contact-paw{transform-box:fill-box;transform-origin:right bottom;}
+.simba-contact-tongue{visibility:hidden;}
+@media(max-width:620px){.simba-contact-scene{margin-bottom:-40px;}}
+@media(prefers-reduced-motion:no-preference){
+ .simba-contact-scene.is-animated .simba-contact-cat{animation:simba-contact-bounce 4.8s steps(4,end);}
+ .simba-contact-scene.is-animated .simba-contact-tail{animation:simba-contact-tail 1.2s steps(3,end) 4;}
+ .simba-contact-scene.is-animated .simba-contact-paw{animation:simba-groom-paw 4.8s steps(2,end);}
+ .simba-contact-scene.is-animated .simba-contact-tongue{animation:simba-groom-tongue 4.8s steps(1,end);}
+}
+@keyframes simba-contact-bounce{0%,25%,45%,100%{transform:translateY(0) scaleY(1);}8%,33%{transform:translateY(0) scaleY(.88);}16%,37%{transform:translateY(-8px) scaleY(1.05);}}
+@keyframes simba-contact-tail{0%,100%{transform:rotate(0);}35%{transform:rotate(-15deg);}70%{transform:rotate(10deg);}}
+@keyframes simba-groom-paw{0%,48%,88%,100%{transform:rotate(0);}55%,65%,75%,85%{transform:rotate(38deg);}60%,70%,80%{transform:rotate(12deg);}}
+@keyframes simba-groom-tongue{0%,54%,60%,64%,70%,74%,80%,84%,90%,100%{visibility:hidden;}55%,65%,75%,85%{visibility:visible;}}

@@ -3,6 +3,7 @@ import PersonalProjects from './PersonalProjects';
 import MainNavigation from './MainNavigation';
 import BsaIntro from './BsaIntro';
 import SimbaEasterEgg from './SimbaEasterEgg';
+import SimbaContact from './SimbaContact';
 import { bsaPrototypeHref } from './projectLinks';
 import { useEffect, useRef, useState } from "react";
 import "./styles.css";
@@ -282,6 +283,7 @@ export function App() {
           <a className="contact-link" href="mailto:shaina.gonzales@outlook.com">shaina.gonzales@outlook.com</a>
           <p className="contact-copy">Open to senior product design opportunities and thoughtful collaborations.</p>
           <div className="contact-socials"><a href="https://www.linkedin.com/in/shainag3">LinkedIn ↗</a><a href="https://www.figma.com/@shainagonzales1">Figma ↗</a><a href="https://github.com/gonzasha345-art">GitHub ↗</a></div>
+          {page === 'about' && <SimbaContact />}
         </section>
       </main>
       <footer className="site-footer">
