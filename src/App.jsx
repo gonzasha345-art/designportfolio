@@ -2,6 +2,7 @@ import CaseStudyNav from './CaseStudyNav';
 import PersonalProjects from './PersonalProjects';
 import MainNavigation from './MainNavigation';
 import BsaIntro from './BsaIntro';
+import SimbaEasterEgg from './SimbaEasterEgg';
 import { bsaPrototypeHref } from './projectLinks';
 import { useEffect, useRef, useState } from "react";
 import "./styles.css";
@@ -76,7 +77,7 @@ export function App() {
         {!isHome && page !== 'project-bsa' && <div className={page === "about" ? "page-intro about-page-intro" : "page-intro"}><a href={`${pageHref('home')}#prototypes`}>← Back to selected work</a>{page !== "about" && <p className="eyebrow">PRODUCT DESIGN CASE STUDY</p>}<h1>{page === 'about' ? <>About <span className="about-name">Shaina</span></> : pageTitles[page] || 'Page not found'}</h1>{page === 'project-ise' && <div className="actions ise-intro-actions"><a className="button primary" href="https://www.figma.com/make/Jo6o4zhUv1Y7vPxtPbuwIl/iseexampleprototype?t=HNOiXZn6KcWP4UDI-20&fullscreen=1">Explore Figma remake <span aria-hidden="true">↗</span></a><a className="story-link" href="#context">Read the design story <span aria-hidden="true">↓</span></a></div>}{!pageTitles[page] && <p><a href={pageHref('home')}>Return home</a></p>}</div>}
         {page === 'about' && <CaseStudyNav className="about-section-nav" label="About page sections" showBack={false} sections={[
           ['practice','How I lead'],['about','Biography'],['personal-projects','Personal projects'],['experience','Experience'],['freelance','Freelance'],['education','Education'],['contact','Contact']
-        ]} />}
+        ]}><SimbaEasterEgg /></CaseStudyNav>}
         {isHome && <PortfolioHome />}
         {['project-bsa','project-ise','project-electron'].includes(page) ? <>{page !== 'project-bsa' && <div className="senior-facts"><ProjectFacts project={page.replace('project-','')} /></div>}<DesignStory project={page.replace('project-','')} />{page === 'project-bsa' && <PrototypeWork mode="case" />}</> : flagship && <FlagshipCase project={flagship} />}
         {legacyPage.startsWith('project-') && page !== 'project-bsa' && <p className="remake-notice project-remake-notice"><strong>Independent portfolio remake.</strong> The visible designs and prototypes are recreated explorations, not actual GM applications or production screenshots. Case study background describes my past project experience; the remake demonstrates my design approach.</p>}
@@ -231,6 +232,7 @@ export function App() {
           <p className="eyebrow">ABOUT</p>
           <div className="about-introduction">
             <figure className="about-portrait">
+              <SimbaEasterEgg message="Every great designer needs a cat consultant." />
               <img src="./assets/shaina-portrait.png" alt="Shaina Gonzales" width="1242" height="2208" loading="lazy" />
             </figure>
             <div className="about-intro-text">
