@@ -46,9 +46,10 @@ export default function MainNavigation({ page, home, resume }) {
   const links = <>
     <a href={`${home}#prototypes`}>Work</a>
     <a href={`${import.meta.env.BASE_URL}about.html`} aria-current={page === 'about' ? 'page' : undefined}>About</a>
+    <a href="#contact">Contact</a> 
     <a href={resume}>Resume</a>
     <a href="https://www.shainagonzalesdesigns.com/index.html">Software Portfolio ↗</a>
-    <a href="#contact">Contact</a>
+   
   </>;
   const move = event => {
     if (!drag.current) return;
